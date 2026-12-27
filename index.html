@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREATE // ARCHIVE — Engineering Through Minecraft</title>
+  <meta name="description" content="A compact, creative blueprint field guide showing how Minecraft's Create mod helps teenagers discover engineering and creative problem-solving." />
+  <link rel="icon" type="image/jpeg" href="./assets/create-wrench.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Blueprint Grid Backdrop -->
+  <div class="blueprint-backdrop" aria-hidden="true">
+    <div class="blueprint-grid-major"></div>
+    <div class="blueprint-glow"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== COMPACT HERO / COMMAND CARD ==================== -->
+    <header class="archive-header" role="banner">
+      <div class="header-top">
+        <div class="brand-lockup">
+          <button type="button" class="wrench-badge-btn" id="wrenchSpinBtn" title="Click to spin the Create wrench!">
+            <img src="./assets/create-wrench.jpg" alt="Create mod wrench emblem" />
+          </button>
+          <div>
+            <h1 class="archive-title">CREATE<span>//</span>ARCHIVE</h1>
+            <p class="archive-subtitle">How Minecraft's kinetic mod turns teenagers into creative problem-solvers.</p>
+          </div>
+        </div>
+
+        <div class="header-toggles">
+          <label class="mode-toggle" title="Toggle between Teen Everyday view and Real-World Engineering Terms">
+            <span class="mode-text">
+              <strong id="modeLabel">ENGINEER LENS</strong>
+              <small id="modeSub">OFF · Teen-friendly mode</small>
+            </span>
+            <input type="checkbox" id="engineerToggle" />
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          </label>
+          <button type="button" class="sfx-btn" id="soundToggle" aria-pressed="true" title="Toggle mechanical SFX">
+            <span id="soundIcon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Live Search -->
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔎</span>
+        <input type="search" id="searchInput" placeholder="Search blocks, gears, skills, or missions (e.g. cogwheel, torque, train)..." autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClear" hidden aria-label="Clear search">✕</button>
+      </div>
+
+      <!-- Single-Row Tab Bar (Only active tab renders!) -->
+      <nav class="tab-bar" role="tablist" aria-label="Field guide sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="parts">Parts Guide</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lab">Gear Lab</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="missions">Missions</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pathway">Pathway</button>
+      </nav>
+    </header>
+
+    <!-- Search Results Banner (shown only while searching) -->
+    <section class="panel search-panel" id="searchPanel" hidden aria-live="polite">
+      <div class="panel-head">
+        <h2>Search Results</h2>
+        <span class="pixel-micro" id="searchCount">0 matches</span>
+      </div>
+      <div class="card-grid cols-3" id="searchResults"></div>
+    </section>
+
+    <main id="mainContent">
+      <!-- ==================== TAB 1: OVERVIEW (Default — Short & Punchy!) ==================== -->
+      <section class="tab-view active" id="view-overview" role="tabpanel">
+        <!-- Core Hook Panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Why Create Clicks for Teenagers</h2>
+              <p class="panel-sub">No worksheets. No magic gray boxes. Just moving blocks, real physics, and your own weird ideas.</p>
+            </div>
+            <span class="pixel-badge badge-brass">SHEET 01</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-tile">
+              <strong class="kpi-val">0</strong>
+              <span class="kpi-lbl">Magic gray boxes</span>
+            </div>
+            <div class="kpi-tile">
+              <strong class="kpi-val">100%</strong>
+              <span class="kpi-lbl">Visible physics</span>
+            </div>
+            <div class="kpi-tile">
+              <strong class="kpi-val">4</strong>
+              <span class="kpi-lbl">Core brain skills</span>
+            </div>
+            <div class="kpi-tile">
+              <strong class="kpi-val">∞</strong>
+              <span class="kpi-lbl">Valid builds</span>
+            </div>
+          </div>
+
+          <div class="card-grid cols-4" id="coreCardsGrid"></div>
+        </div>
+
+        <!-- Compact Interactive Ponder Diorama -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Press <kbd>W</kbd> to Ponder</h2>
+              <p class="panel-sub" id="ponderSubline">Watch a simple brass-sheet machine come together block by block.</p>
+            </div>
+            <button type="button" class="pill-btn" id="explodeToggle" aria-pressed="false">⇳ Explode View</button>
+          </div>
+
+          <div class="ponder-compact">
+            <div class="ponder-canvas-box">
+              <canvas id="ponderCanvas" width="700" height="360" role="img" aria-label="Interactive isometric Minecraft Create diorama"></canvas>
+              <div class="ponder-chip" id="ponderMetrics">RPM: <strong>0</strong> · LOAD: <strong>0 SU</strong></div>
+            </div>
+
+            <div class="ponder-side">
+              <span class="pixel-badge badge-terra" id="ponderStepTag">STEP 01 / 04</span>
+              <h3 id="ponderTitle">Spot the Bottleneck</h3>
+              <p id="ponderText"></p>
+              <div class="ponder-tip" id="ponderSkill"></div>
+
+              <div class="ponder-nav">
+                <button type="button" class="step-pill active" data-step="0">1. Problem</button>
+                <button type="button" class="step-pill" data-step="1">2. Energy</button>
+                <button type="button" class="step-pill" data-step="2">3. Ratios</button>
+                <button type="button" class="step-pill" data-step="3">4. Automate</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Comparison Strip -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Magic Cube vs. Create</h2>
+              <p class="panel-sub">One rule changes everything: never hide how the machine works.</p>
+            </div>
+          </div>
+          <div class="compare-strip">
+            <div class="compare-box compare-boring">
+              <span class="tag-pill tag-muted">OTHER MODS</span>
+              <h3>📦 One Mystery Block</h3>
+              <p>Plug in invisible wires → press button → loot teleports out. Fast, sure, but every player builds the exact same flat wall.</p>
+            </div>
+            <div class="compare-box compare-create">
+              <span class="tag-pill tag-brass">CREATE MOD</span>
+              <h3>⚙ Visible Kinetic Machine</h3>
+              <p>Shafts, cogs, belts, and brass funnels sit right in front of you. You learn gear ratios by accident and make every base look like <em>you</em>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PARTS GUIDE ==================== -->
+      <section class="tab-view" id="view-parts" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>12 Iconic Parts → Real Engineering</h2>
+              <p class="panel-sub">Filter by role to see what each Minecraft block quietly teaches you.</p>
+            </div>
+            <div class="filter-pills" id="partFilters"></div>
+          </div>
+          <div class="card-grid cols-4" id="partsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: GEAR LAB ==================== -->
+      <section class="tab-view" id="view-lab" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Mini Kinetic Gear Lab</h2>
+              <p class="panel-sub">Double the speed = double the Stress Units (<strong>SU</strong>). Trigger an overload, then fix it!</p>
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="pill-btn active" data-preset="starter">Starter</button>
+              <button type="button" class="pill-btn" data-preset="overload">⚠ Overload!</button>
+              <button type="button" class="pill-btn" data-preset="torque">Torque Fix</button>
+              <button type="button" class="pill-btn" data-preset="factory">Steam Line</button>
+            </div>
+          </div>
+
+          <div class="lab-compact-grid">
+            <div class="lab-controls">
+              <div>
+                <span class="pixel-micro lbl-plum">POWER SOURCE</span>
+                <div class="source-grid" id="sourceSelector"></div>
+              </div>
+              <div class="ratio-pair">
+                <label>
+                  <span class="pixel-micro lbl-plum">STAGE 1</span>
+                  <select id="stageASelect" class="mc-select">
+                    <option value="1">Direct (1× RPM)</option>
+                    <option value="2">Big → Small (2×)</option>
+                    <option value="0.5">Small → Big (½×)</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="pixel-micro lbl-plum">STAGE 2</span>
+                  <select id="stageBSelect" class="mc-select">
+                    <option value="1">Direct (1× RPM)</option>
+                    <option value="2">Big → Small (2×)</option>
+                    <option value="0.5">Small → Big (½×)</option>
+                  </select>
+                </label>
+              </div>
+              <div>
+                <span class="pixel-micro lbl-plum">MACHINES</span>
+                <div class="machine-list" id="machineSelector"></div>
+              </div>
+            </div>
+
+            <div class="lab-stage" id="labVisualCard">
+              <div class="lab-banner" id="labStatusBanner">
+                <strong id="labStatusText">SMOOTH OPERATION</strong>
+                <span id="labReadoutMini">16 RPM · 64 / 256 SU</span>
+              </div>
+              <svg id="labChainSvg" viewBox="0 0 680 260" role="img" aria-label="Animated kinetic gear train"></svg>
+              <div class="lab-bottom">
+                <div class="gauge-mini">
+                  <svg viewBox="0 0 220 125" class="gauge-svg" aria-label="Stressometer gauge">
+                    <path d="M 24 108 A 86 86 0 0 1 196 108" fill="none" stroke="#59A8D9" stroke-width="15"/>
+                    <path d="M 108 22 A 86 86 0 0 1 168 46" fill="none" stroke="#F2B872" stroke-width="15"/>
+                    <path d="M 168 46 A 86 86 0 0 1 196 108" fill="none" stroke="#D95E52" stroke-width="15"/>
+                    <path d="M 24 108 A 86 86 0 0 1 196 108" fill="none" stroke="#59273F" stroke-width="4"/>
+                    <g id="stressNeedle" transform="translate(110, 108) rotate(-45)">
+                      <polygon points="-5,0 0,-74 5,0" fill="#59273F" stroke="#FFFFFF" stroke-width="1.5"/>
+                      <circle cx="0" cy="0" r="9" fill="#F2B872" stroke="#59273F" stroke-width="3"/>
+                    </g>
+                  </svg>
+                  <span class="pixel-micro">STRESS <strong id="gaugePercent">25%</strong></span>
+                </div>
+                <p class="lab-diagnosis" id="labDiagnosis"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MISSIONS ==================== -->
+      <section class="tab-view" id="view-missions" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>One Problem. Three Different Machines.</h2>
+              <p class="panel-sub">Real engineering never has one “correct” answer — pick your favorite style.</p>
+            </div>
+            <div class="filter-pills" id="missionTabs"></div>
+          </div>
+
+          <div class="mission-box">
+            <div class="mission-meta">
+              <span class="pixel-badge badge-plum" id="missionCode">MISSION 01</span>
+              <h3 id="missionTitle"></h3>
+              <p id="missionPrompt"></p>
+              <div class="chip-row" id="missionConstraints"></div>
+            </div>
+
+            <div class="mission-solutions">
+              <div class="approach-row" id="approachTabs">
+                <button type="button" class="pill-btn active" data-approach="0">⚡ Chaotic</button>
+                <button type="button" class="pill-btn" data-approach="1">✂ Minimal</button>
+                <button type="button" class="pill-btn" data-approach="2">🏛 Aesthetic</button>
+              </div>
+              <div class="solution-card" id="solutionCard"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PATHWAY ==================== -->
+      <section class="tab-view" id="view-pathway" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>From Minecraft Teen to Real Builder</h2>
+              <p class="panel-sub">The exact curiosity behind a water wheel scales into robotics, CAD, and design.</p>
+            </div>
+          </div>
+          <div class="card-grid cols-4" id="pathwayGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Quick Vibe Match</h2>
+              <p class="panel-sub">Click what pulls you in first inside Create.</p>
+            </div>
+          </div>
+          <div class="vibe-strip">
+            <div class="vibe-btns" id="vibeBtns"></div>
+            <div class="vibe-out" id="vibeOut"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SINGLE-LINE COMPACT FOOTER ==================== -->
+    <footer class="archive-footer">
+      <span>CREATE // ARCHIVE · An educational tribute inspired by Minecraft's Create mod.</span>
+      <div class="swatch-row" aria-label="Color palette hex swatches">
+        <button type="button" class="sw-dot" data-hex="#59273F" style="background:#59273F" title="Copy #59273F"></button>
+        <button type="button" class="sw-dot" data-hex="#3C7DA6" style="background:#3C7DA6" title="Copy #3C7DA6"></button>
+        <button type="button" class="sw-dot" data-hex="#59A8D9" style="background:#59A8D9" title="Copy #59A8D9"></button>
+        <button type="button" class="sw-dot" data-hex="#F2B872" style="background:#F2B872" title="Copy #F2B872"></button>
+        <button type="button" class="sw-dot" data-hex="#D95E52" style="background:#D95E52" title="Copy #D95E52"></button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./audio.js"></script>
+  <script src="./data.js"></script>
+  <script src="./voxel-art.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
