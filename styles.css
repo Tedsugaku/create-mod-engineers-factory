@@ -733,3 +733,10 @@ kbd {
   .archive-footer { justify-content: center; text-align: center; }
   .cols-4 .info-card { padding: 0.78rem; }
 }
+
+.app-shell, .tab-view, .panel { grid-template-columns: minmax(0, 1fr); }
+.search-wrap input, .brand-lockup > div { min-width: 0; }
+@media (max-width: 960px) {
+  .ponder-compact, .lab-compact-grid, .mission-box, .vibe-strip, .compare-strip { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) { .archive-title { font-size: 1.4rem; } }
