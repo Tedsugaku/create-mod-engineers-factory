@@ -98,7 +98,7 @@ window.CREATE_DATA = {
     starter: { source: 'water', stageA: 1, stageB: 1, machines: ['press'] },
     overload: { source: 'water', stageA: 2, stageB: 2, machines: ['press', 'crusher'] },
     torque: { source: 'water', stageA: 0.5, stageB: 1, machines: ['press', 'mixer', 'mill'] },
-    factory: { source: 'steam', stageA: 2, stageB: 1, machines: ['press', 'mixer', 'crusher'] }
+    factory: { source: 'steam', stageA: 1, stageB: 1, machines: ['press', 'mixer', 'crusher'] }
   },
 
   missions: [
