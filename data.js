@@ -14,7 +14,7 @@ window.CREATE_DATA = {
       tag: 'PHYSICS',
       title: 'Ratios & Trade-Offs',
       teen: 'Spinning a cog 2× faster eats 2× the power. You feel speed vs. torque right inside your Stressometer.',
-      eng: 'Mechanical advantage & conservation of power: P = τ·ω. Higher angular velocity directly raises torque demand.'
+      eng: 'Mechanical advantage & conservation of power: P = τ·ω. At the same torque, higher angular velocity requires more power.'
     },
     {
       tag: 'MINDSET',
