@@ -57,6 +57,7 @@
   const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
   const tabViews = Array.from(document.querySelectorAll('.tab-view'));
   function switchTab(name) {
+    if (searchInput.value) { searchInput.value = ''; runSearch(); }
     activeTab = name;
     tabBtns.forEach(b => {
       const act = b.dataset.tab === name;
@@ -117,7 +118,8 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === 'w' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key.toLowerCase() === 'w' && !document.activeElement.matches('input:not([type="checkbox"]), textarea, select')) {
       if (activeTab !== 'overview') switchTab('overview');
       setPonder(ponderIdx + 1, true);
       showToast(`[W] PONDER → STEP 0${ponderIdx + 1}`);
@@ -248,8 +250,8 @@
     if (labViz) labViz.render({ source, stageA: lab.stageA, stageB: lab.stageB, finalRpm, activeMachines, overstressed: over });
   }
 
-  stageASelect.addEventListener('change', () => { lab.stageA = Number(stageASelect.value); SFX.ratchet(); updateLab(); });
-  stageBSelect.addEventListener('change', () => { lab.stageB = Number(stageBSelect.value); SFX.ratchet(); updateLab(); });
+  stageASelect.addEventListener('change', () => { lab.stageA = Number(stageASelect.value); presetBtns.forEach(p => p.classList.remove('active')); SFX.ratchet(); updateLab(); });
+  stageBSelect.addEventListener('change', () => { lab.stageB = Number(stageBSelect.value); presetBtns.forEach(p => p.classList.remove('active')); SFX.ratchet(); updateLab(); });
   presetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const p = DATA.presets[btn.dataset.preset];
@@ -361,7 +363,7 @@
             <p>${h.body}</p>
           </article>
         `).join('')
-      : `<p class="panel-sub">No matches for “${q}”. Try “gear”, “water”, “press”, or “train”.</p>`;
+      : `<p class="panel-sub">No matches for “${q.replace(/&/g, '&amp;').replace(/</g, '&lt;')}”. Try “gear”, “water”, “press”, or “train”.</p>`;
 
     searchResults.querySelectorAll('[data-goto]').forEach(el => {
       el.addEventListener('click', () => {
